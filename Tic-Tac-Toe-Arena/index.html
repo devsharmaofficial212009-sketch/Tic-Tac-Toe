@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tic Tac Toe Arena</title>
+<meta name="description" content="Tic Tac Toe Arena: play online with a friend or take on the computer at easy, medium or hard level.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#07070f">
+<meta property="og:title" content="Tic Tac Toe Arena">
+<meta property="og:description" content="Play Tic Tac Toe online: two players or vs an unbeatable computer. Neon dark and light themes.">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<header class="nav">
+  <a class="brand" href="#" id="brand">TTT<span>Arena</span></a>
+  <div class="nav-actions">
+    <button id="themeBtn" class="icon-btn" aria-label="Switch to light theme" title="Dark / light theme">🌙</button>
+    <button id="soundBtn" class="icon-btn" aria-pressed="true" aria-label="Turn sound off" title="Sound on/off">🔊</button>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="screen active">
+    <div class="hero">
+      <h1>Tic Tac Toe Arena</h1>
+      <p class="lead">Three in a row wins. Challenge a friend on one screen, or face a computer that gets smarter with every level.</p>
+
+      <div class="mode-cards">
+        <button class="mode-card selected" data-mode="pvp">
+          <span class="mc-icon">👥</span><strong>Two Players</strong><small>Take turns on the same screen</small>
+        </button>
+        <button class="mode-card" data-mode="cpu">
+          <span class="mc-icon">🤖</span><strong>Play vs Computer</strong><small>You are X, the computer is O</small>
+        </button>
+      </div>
+
+      <div id="diffBox" class="diff hidden">
+        <span>Difficulty</span>
+        <div class="seg" role="group" aria-label="Difficulty">
+          <button data-diff="easy">Easy</button>
+          <button data-diff="medium" class="on">Medium</button>
+          <button data-diff="hard">Hard</button>
+        </div>
+      </div>
+
+      <p id="diffHint" class="hint hidden"></p>
+
+      <div class="names">
+        <label class="field"><span id="labX">Player X name</span><input id="nameX" maxlength="14" placeholder="Player X" autocomplete="off"></label>
+        <label class="field" id="nameOWrap"><span>Player O name</span><input id="nameO" maxlength="14" placeholder="Player O" autocomplete="off"></label>
+      </div>
+
+      <button id="startBtn" class="btn primary big">Start Game</button>
+      <button class="btn ghost hist-link js-history">Match History</button>
+    </div>
+
+    <div class="features">
+      <article><h3>Three AI levels</h3><p>Easy plays at random, Medium blocks and attacks, Hard never loses.</p></article>
+      <article><h3>Live scoreboard</h3><p>Wins and draws are tracked for you, even after a page refresh.</p></article>
+      <article><h3>Sound effects</h3><p>Every move, win and draw has its own sound. Mute it any time.</p></article>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="screen">
+    <div class="game-wrap">
+      <div class="scoreboard">
+        <div class="score x" id="scoreX"><span id="lblX">Player X</span><b id="numX">0</b></div>
+        <div class="score d"><span>Draws</span><b id="numD">0</b></div>
+        <div class="score o" id="scoreO"><span id="lblO">Player O</span><b id="numO">0</b></div>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div id="board" class="board" aria-label="Tic Tac Toe board"><svg id="strike" class="strike" aria-hidden="true"></svg></div>
+      <div class="controls">
+        <button id="restartBtn" class="btn primary">Restart Game</button>
+        <button id="resetBtn" class="btn">Reset Scores</button>
+        <button class="btn js-history">History</button>
+        <button id="menuBtn" class="btn ghost">Main Menu</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- RESULT POPUP -->
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-labelledby="modalTitle">
+    <div id="modalIcon" class="modal-icon"></div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalText"></p>
+    <p id="modalStats" class="modal-stats"></p>
+    <div class="modal-actions">
+      <button id="againBtn" class="btn primary">Play Again</button>
+      <button class="btn js-history">History</button>
+      <button id="modalMenuBtn" class="btn ghost">Main Menu</button>
+    </div>
+  </div>
+</div>
+
+<div id="histModal" class="modal" aria-hidden="true">
+  <div class="modal-box hist" role="dialog" aria-labelledby="histTitle">
+    <h2 id="histTitle">Match History</h2>
+    <ul id="histList" class="hist-list"></ul>
+    <div class="modal-actions">
+      <button id="clearHist" class="btn">Clear History</button>
+      <button id="closeHist" class="btn primary">Close</button>
+    </div>
+  </div>
+</div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<footer>© 2026 Tic Tac Toe Arena. Built with HTML, CSS and JavaScript.</footer>
+<script src="script.js"></script>
+</body>
+</html>
