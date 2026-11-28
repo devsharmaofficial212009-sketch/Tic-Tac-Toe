@@ -2,7 +2,7 @@
 
 A neon-styled Tic Tac Toe game built with plain HTML, CSS and JavaScript.
 
-**Play it live:** https://YOUR-USERNAME.github.io/tic-tac-toe-arena/
+**Play it live:** https://devsharmaofficial212009-sketch.github.io/Tic-Tac-Toe/
 
 ## Features
 - Two-player mode and play vs computer (Easy, Medium, Hard)
